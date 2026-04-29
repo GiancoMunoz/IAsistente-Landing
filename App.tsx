@@ -38,7 +38,7 @@ const Particles: React.FC = () => {
 interface CouponProps {
     couponCode: string;
     setCouponCode: (code: string) => void;
-    appliedCoupon: 'asoc' | 'camac' | 'soloporhoy' | null;
+    appliedCoupon: 'asoc' | null;
     couponMessage: { text: string; type: 'success' | 'error' | '' };
     handleApplyCoupon: () => void;
     paymentMode: 'one-time' | 'weekly';
@@ -70,7 +70,7 @@ const Hero: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> = (
                 <div className="w-full md:w-1/2 mb-8 md:mb-0">
                     <div className="text-center md:text-left mb-4">
                         <span className="urgency-badge text-sm md:text-base px-4 py-2 font-bold inline-block mb-4">
-                            <i className="fas fa-fire-alt mr-2"></i>¡ÚLTIMOS 5 LUGARES PARA ENERO!
+                            <i className="fas fa-fire-alt mr-2"></i>¡ÚLTIMOS 5 LUGARES PARA MAYO!
                         </span>
                     </div>
                     <h1 className="text-3xl md:text-5xl font-bold mb-3">El IAsistente del CEO</h1>
@@ -78,7 +78,7 @@ const Hero: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> = (
                         Piensa menos. Decide mejor. Dirige con IA.
                     </p>
                     <h2 className="text-lg md:text-xl mb-6">
-                        Aprende a usar ChatGPT como un CEO millonario de 28 años (sin saber programar)
+                        Aprende a usar ChatGPT como un CEO millonario (sin saber programar)
                     </h2>
                     <h3 className="text-xl md:text-2xl font-bold mb-6">
                         Taller Práctico de 3 Semanas
@@ -103,43 +103,29 @@ const Hero: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> = (
                     <div className="text-center md:text-left mb-6">
                         {paymentMode === 'weekly' ? (
                             <div className="flex flex-col items-center md:items-start">
-                                <span className="text-2xl md:text-3xl font-bold text-gray-300 strikethrough">$5,000 MXN</span>
+                                <span className="text-2xl md:text-3xl font-bold text-gray-300 strikethrough">$5,500 MXN</span>
                                 <div className="flex items-baseline mt-1">
                                     <span className="text-4xl md:text-5xl font-bold text-yellow-300">3 pagos de $2,000</span>
                                     <span className="text-gray-200 ml-2">MXN semanales</span>
                                 </div>
                             </div>
-                        ) : appliedCoupon === 'soloporhoy' ? (
-                            <div className="flex justify-center md:justify-start items-baseline">
-                                <span className="text-2xl md:text-3xl font-bold text-gray-300 strikethrough mr-3">$5,000</span>
-                                <span className="text-4xl md:text-5xl font-bold text-yellow-300">$4,444</span>
-                                <span className="text-gray-200 ml-2">MXN</span>
-                                <span className="discount-tag ml-4">OFERTA</span>
-                            </div>
-                        ) : appliedCoupon === 'camac' ? (
-                            <div className="flex justify-center md:justify-start items-baseline">
-                                <span className="text-2xl md:text-3xl font-bold text-gray-300 strikethrough mr-3">$5,000</span>
-                                <span className="text-4xl md:text-5xl font-bold text-yellow-300">$2,500</span>
-                                <span className="text-gray-200 ml-2">MXN</span>
-                                <span className="discount-tag ml-4">50% OFF</span>
-                            </div>
                         ) : appliedCoupon === 'asoc' ? (
                             <div className="flex justify-center md:justify-start items-baseline">
-                                <span className="text-2xl md:text-3xl font-bold text-gray-300 strikethrough mr-3">$5,000</span>
-                                <span className="text-4xl md:text-5xl font-bold text-yellow-300">$4,500</span>
+                                <span className="text-2xl md:text-3xl font-bold text-gray-300 strikethrough mr-3">$5,500</span>
+                                <span className="text-4xl md:text-5xl font-bold text-yellow-300">$4,950</span>
                                 <span className="text-gray-200 ml-2">MXN</span>
                                 <span className="discount-tag ml-4">10% OFF</span>
                             </div>
                         ) : (
                             <div className="flex justify-center md:justify-start items-baseline">
-                                <span className="text-4xl md:text-5xl font-bold text-white">$5,000</span>
+                                <span className="text-4xl md:text-5xl font-bold text-white">$5,500</span>
                                 <span className="text-gray-200 ml-2">MXN</span>
                             </div>
                         )}
                     </div>
 
                     {/* Coupon Section (Only for one-time) */}
-                    <div className={`bg-white/10 backdrop-blur-sm p-4 rounded-lg max-w-lg mx-auto md:mx-0 mb-6 shadow-lg transition-opacity ${paymentMode === 'weekly' ? 'opacity-50 cursor-not-allowed' : 'opacity-100'}`}>
+                    <div className={`bg-white/10 backdrop-blur-sm p-4 rounded-lg max-w-lg mx-auto md:mx-0 mb-6 shadow-lg transition-opacity ${paymentMode === 'weekly' ? 'opacity-50 cursor-not-allowed pointer-events-none' : 'opacity-100'}`}>
                         <label htmlFor="heroCouponCode" className="font-semibold mb-2 block text-left">
                             ¿Tienes un código de descuento? <span className="text-xs font-normal opacity-70">(Solo en pago de contado)</span>
                         </label>
@@ -182,7 +168,7 @@ const Hero: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> = (
                     </div>
                 </div>
                 <div className="w-full md:w-1/2">
-                    <img src="https://cdn1.genspark.ai/user-upload-image/gpt_image_edited/9d892f2e-78b1-45a7-bbfc-b5817e3bb75a" alt="Personas profesionales" className="rounded-lg shadow-xl mx-auto" style={{maxWidth: '100%', height: 'auto'}} />
+                    <img src="https://cdn1.genspark.ai/user-upload-image/gpt_image_edited/9d892f2e-78b1-45a7-bbfc-b5817e3bb75a" alt="Profesionales usando IA" className="rounded-lg shadow-xl mx-auto" style={{maxWidth: '100%', height: 'auto'}} />
                 </div>
             </div>
         </div>
@@ -207,9 +193,9 @@ const Testimonials: React.FC = () => {
             <div className="container mx-auto px-1">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                        <i className="fas fa-users text-indigo-600 mr-3"></i>Lo que dicen nuestros CEOs
+                        <i className="fas fa-users text-indigo-600 mr-3"></i>Lo que dicen nuestros graduados
                     </h2>
-                    <p className="text-lg text-gray-600">Una probadita de la transformación que vivirás.</p>
+                    <p className="text-lg text-gray-600">Empresarios que ya están dominando el futuro con IA.</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
@@ -289,9 +275,9 @@ const AiNews: React.FC = () => {
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                        <i className="fas fa-lightbulb text-indigo-600 mr-3"></i>Ideas de Negocio Revolucionarias con IA
+                        <i className="fas fa-lightbulb text-indigo-600 mr-3"></i>Ideas de Negocio con IA
                     </h2>
-                    <p className="text-lg text-gray-600">Inspírate con startups y modelos de negocio que están cambiando el juego.</p>
+                    <p className="text-lg text-gray-600">Modelos de negocio revolucionarios que exploramos en el taller.</p>
                 </div>
                 <div className="max-w-6xl mx-auto">
                     {loading && (
@@ -348,7 +334,7 @@ const KeyInfo: React.FC = () => (
                         <i className="far fa-calendar-alt"></i>
                     </div>
                     <h3 className="text-lg font-semibold mb-2">Inicio</h3>
-                    <p className="text-gray-700">Sábado 10 de enero de 2026</p>
+                    <p className="text-gray-700">Sábado 9 de mayo de 2026</p>
                 </div>
                 
                 <div className="card p-6 text-center">
@@ -364,7 +350,7 @@ const KeyInfo: React.FC = () => (
                         <i className="fas fa-calendar-week"></i>
                     </div>
                     <h3 className="text-lg font-semibold mb-2">Duración</h3>
-                    <p className="text-gray-700">3 Sábados (10, 17 y 24 Ene)</p>
+                    <p className="text-gray-700">3 Sábados (9, 16 y 23 de mayo)</p>
                 </div>
             </div>
         </div>
@@ -376,12 +362,12 @@ const AboutCourse: React.FC<CheckoutRedirectProps> = ({ handleCheckoutRedirect }
         <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row items-center">
                 <div className="w-full md:w-1/2 mb-8 md:mb-0">
-                    <img src="https://page.gensparksite.com/v1/base64_upload/71325304e9ea728dea4b42b480fe4cf2" alt="Sala de capacitación" className="rounded-lg shadow-lg mx-auto" style={{maxWidth: '100%', height: 'auto'}} />
+                    <img src="https://page.gensparksite.com/v1/base64_upload/71325304e9ea728dea4b42b480fe4cf2" alt="Sala de capacitación presencial" className="rounded-lg shadow-lg mx-auto" style={{maxWidth: '100%', height: 'auto'}} />
                 </div>
                 <div className="w-full md:w-1/2 md:pl-10">
                     <h2 className="text-2xl md:text-3xl font-bold mb-6 text-indigo-800">Taller Práctico Presencial</h2>
                     <p className="text-lg mb-6 text-gray-700">
-                        Aprende a usar ChatGPT como un CEO millonario de 28 años. Sesiones 100% prácticas diseñadas para resultados inmediatos.
+                        Domina ChatGPT con un enfoque empresarial. Sesiones 100% prácticas diseñadas para que salgas ejecutando estrategias de IA en tu negocio.
                     </p>
                     <button className="btn-secondary px-8 py-3 rounded-lg font-bold" onClick={handleCheckoutRedirect}>
                         <i className="fas fa-ticket-alt mr-2"></i>Reservar Mi Lugar
@@ -407,7 +393,7 @@ const CourseObjectives: React.FC<CheckoutRedirectProps> = ({ handleCheckoutRedir
                             <span className="text-yellow-300 mr-3">★</span>
                             <div>
                                 <h3 className="font-semibold text-lg">Práctica Real:</h3>
-                                <p>Implementación directa en tus procesos de negocio.</p>
+                                <p>Implementación directa en tus procesos de negocio actuales.</p>
                             </div>
                         </div>
                         
@@ -415,7 +401,7 @@ const CourseObjectives: React.FC<CheckoutRedirectProps> = ({ handleCheckoutRedir
                             <span className="text-yellow-300 mr-3">★</span>
                             <div>
                                 <h3 className="font-semibold text-lg">Decide mejor:</h3>
-                                <p>Usa IA para análisis estratégicos de datos reales.</p>
+                                <p>Usa IA para análisis estratégicos de datos y reportes complejos.</p>
                             </div>
                         </div>
                         
@@ -423,7 +409,7 @@ const CourseObjectives: React.FC<CheckoutRedirectProps> = ({ handleCheckoutRedir
                             <span className="text-yellow-300 mr-3">★</span>
                             <div>
                                 <h3 className="font-semibold text-lg">Dirige con IA:</h3>
-                                <p>Lidera equipos optimizando cada recurso con tecnología.</p>
+                                <p>Lidera equipos optimizando cada recurso con tecnología de punta.</p>
                             </div>
                         </div>
                     </div>
@@ -442,27 +428,27 @@ const CourseObjectives: React.FC<CheckoutRedirectProps> = ({ handleCheckoutRedir
                     <div className="bg-indigo-900 bg-opacity-50 rounded-lg p-6">
                         <div className="flex items-center mb-4">
                             <i className="fas fa-check-circle text-green-400 mr-3"></i>
-                            <p>Domina ChatGPT a nivel experto para estrategia y ejecución.</p>
+                            <p>Domina ChatGPT a nivel experto para estrategia empresarial.</p>
                         </div>
                         <div className="flex items-center mb-4">
                             <i className="fas fa-check-circle text-green-400 mr-3"></i>
-                            <p>Construye tu propio IAsistente personal en tu celular.</p>
+                            <p>Construye tu propio IAsistente personal en tu móvil.</p>
                         </div>
                         <div className="flex items-center mb-4">
                             <i className="fas fa-check-circle text-green-400 mr-3"></i>
-                            <p>Crea presentaciones y reportes con IA en minutos.</p>
+                            <p>Crea presentaciones de alto impacto con IA en minutos.</p>
                         </div>
                         <div className="flex items-center mb-4">
                             <i className="fas fa-check-circle text-green-400 mr-3"></i>
-                            <p>Genera imágenes y videos de marketing sin ser diseñador.</p>
+                            <p>Marketing con IA: Genera contenido visual sin diseñadores.</p>
                         </div>
                         <div className="flex items-center mb-4">
                             <i className="fas fa-check-circle text-green-400 mr-3"></i>
-                            <p>Automatiza flujos de trabajo y delega tareas a la IA.</p>
+                            <p>Automatización de flujos de trabajo repetitivos.</p>
                         </div>
                         <div className="flex items-center">
                             <i className="fas fa-check-circle text-green-400 mr-3"></i>
-                            <p>Analiza datos para tomar decisiones críticas más rápido.</p>
+                            <p>Toma de decisiones basada en análisis de datos con IA.</p>
                         </div>
                     </div>
                 </div>
@@ -496,18 +482,18 @@ const Location: React.FC = () => (
                 <div className="w-full md:w-1/2 md:pl-10">
                     <div className="flex items-center mb-4">
                         <i className="far fa-calendar-alt text-2xl text-indigo-600 mr-3"></i>
-                        <h2 className="text-2xl font-bold text-gray-800">Calendario Enero 2026</h2>
+                        <h2 className="text-2xl font-bold text-gray-800">Calendario Mayo 2026</h2>
                     </div>
                     
                     <div className="card p-6">
                         <div className="flex items-center mb-4 text-indigo-700 font-semibold">
                             <i className="fas fa-calendar-week mr-2"></i>
-                            <h3 className="text-lg">3 Sábados de Inmersión</h3>
+                            <h3 className="text-lg">Sesiones Prácticas Sabatinas</h3>
                         </div>
                         <div className="space-y-2 mb-4 font-semibold">
-                            <p className="flex items-center"><i className="fas fa-check text-green-500 mr-2"></i> 10 de Enero</p>
-                            <p className="flex items-center"><i className="fas fa-check text-green-500 mr-2"></i> 17 de Enero</p>
-                            <p className="flex items-center"><i className="fas fa-check text-green-500 mr-2"></i> 24 de Enero</p>
+                            <p className="flex items-center"><i className="fas fa-check text-green-500 mr-2"></i> 9 de Mayo</p>
+                            <p className="flex items-center"><i className="fas fa-check text-green-500 mr-2"></i> 16 de Mayo</p>
+                            <p className="flex items-center"><i className="fas fa-check text-green-500 mr-2"></i> 23 de Mayo</p>
                         </div>
                         
                         <div className="flex items-center mb-4 text-gray-700">
@@ -516,8 +502,8 @@ const Location: React.FC = () => (
                         </div>
                         
                         <ul className="text-gray-600 mb-4">
-                            <li className="mb-2">• Duración: 2 horas por sesión</li>
-                            <li>• Total: 6 horas de taller presencial práctico</li>
+                            <li className="mb-2">• Duración: 2 horas intensivas por sesión</li>
+                            <li>• Formato: 100% Presencial y Práctico</li>
                         </ul>
                     </div>
                 </div>
@@ -531,27 +517,27 @@ const Requirements: React.FC = () => (
         <div className="container mx-auto px-4">
             <div className="flex items-center justify-center mb-8">
                 <i className="fas fa-clipboard-list text-2xl text-indigo-600 mr-3"></i>
-                <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-800">¿Qué Necesitas Traer?</h2>
+                <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-800">Requerimientos Técnicos</h2>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="card overflow-hidden">
+                <div className="card overflow-hidden text-center">
                     <div className="h-48 bg-gray-200 relative">
-                        <img src="https://images.pexels.com/photos/4468125/pexels-photo-4468125.jpeg?auto=compress&cs=tinysrgb&h=200" alt="Profesional usando laptop" className="w-full h-full object-cover" />
+                        <img src="https://images.pexels.com/photos/4468125/pexels-photo-4468125.jpeg?auto=compress&cs=tinysrgb&h=200" alt="Laptop" className="w-full h-full object-cover" />
                     </div>
                     <div className="p-6">
-                        <h3 className="text-xl font-bold mb-3 text-center">Tu Computadora</h3>
-                        <p className="text-gray-700 text-center">Indispensable para realizar las prácticas del taller en vivo</p>
+                        <h3 className="text-xl font-bold mb-3">Tu Computadora</h3>
+                        <p className="text-gray-700">Esencial para los ejercicios prácticos y configuraciones de IA.</p>
                     </div>
                 </div>
                 
-                <div className="card overflow-hidden">
+                <div className="card overflow-hidden text-center">
                     <div className="h-48 bg-gray-200 relative">
-                        <img src="https://images.pexels.com/photos/17887855/pexels-photo-17887855.jpeg?auto=compress&cs=tinysrgb&h=200" alt="ChatGPT en smartphone" className="w-full h-full object-cover" />
+                        <img src="https://images.pexels.com/photos/17887855/pexels-photo-17887855.jpeg?auto=compress&cs=tinysrgb&h=200" alt="Smartphone" className="w-full h-full object-cover" />
                     </div>
                     <div className="p-6">
-                        <h3 className="text-xl font-bold mb-3 text-center">Tu Celular</h3>
-                        <p className="text-gray-700 text-center">Para configurar tu IAsistente personal móvil</p>
+                        <h3 className="text-xl font-bold mb-3">Tu Smartphone</h3>
+                        <p className="text-gray-700">Lo usaremos para configurar tus asistentes móviles de voz.</p>
                     </div>
                 </div>
             </div>
@@ -561,8 +547,8 @@ const Requirements: React.FC = () => (
 
 const Instructor: React.FC<CheckoutRedirectProps> = ({ handleCheckoutRedirect }) => (
     <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-            <div className="flex items-center mb-8">
+        <div className="container mx-auto px-4 text-center md:text-left">
+            <div className="flex items-center mb-8 justify-center md:justify-start">
                 <i className="fas fa-chalkboard-teacher text-2xl text-indigo-600 mr-3"></i>
                 <h2 className="text-2xl font-bold text-gray-800">Tu Instructor</h2>
             </div>
@@ -571,16 +557,16 @@ const Instructor: React.FC<CheckoutRedirectProps> = ({ handleCheckoutRedirect })
                 <div className="w-full md:w-2/5 mb-8 md:mb-0">
                     <div className="relative">
                         <img src="https://page.gensparksite.com/v1/base64_upload/a80642699afce79d2866f1766e2da31e" alt="Giancarlo Muñoz" className="rounded-lg shadow-lg mx-auto" style={{maxWidth: '100%', height: 'auto'}} />
-                        <p className="text-xs text-gray-500 mt-2 text-center">imagen creada 100% con inteligencia artificial</p>
+                        <p className="text-xs text-gray-500 mt-2 text-center">Imagen generada con Inteligencia Artificial</p>
                     </div>
                 </div>
                 
                 <div className="w-full md:w-3/5 md:pl-10">
                     <h3 className="text-xl font-bold mb-2">Giancarlo Muñoz</h3>
-                    <p className="text-indigo-600 font-semibold mb-4">Experto en IA y Transformación Digital</p>
+                    <p className="text-indigo-600 font-semibold mb-4 text-lg">Experto en Implementación de IA para Negocios</p>
                     
-                    <p className="text-gray-700 mb-6">
-                        Especialista en implementación de soluciones de IA para empresarios y ejecutivos. Su enfoque es 100% práctico: menos teoría, más ejecución estratégica.
+                    <p className="text-gray-700 mb-6 leading-relaxed">
+                        Giancarlo se especializa en aterrizar la tecnología más compleja a soluciones prácticas para empresarios. En este taller te enseñará no solo qué es la IA, sino cómo usarla hoy mismo para ganar tiempo y eficiencia.
                     </p>
                     
                     <button className="btn-primary px-8 py-3 rounded-lg font-bold" onClick={handleCheckoutRedirect}>
@@ -597,34 +583,34 @@ const Terms: React.FC = () => (
         <div className="container mx-auto px-4 max-w-4xl">
             <div className="flex items-center mb-8">
                 <i className="fas fa-balance-scale text-2xl text-indigo-600 mr-3"></i>
-                <h2 className="text-2xl font-bold text-gray-800">Términos del Taller</h2>
+                <h2 className="text-2xl font-bold text-gray-800">Términos y Condiciones del Taller</h2>
             </div>
             
             <div className="card p-6">
                 <h3 className="text-lg font-bold mb-3 flex items-center">
-                    <i className="fab fa-discord mr-2 text-indigo-500"></i>
+                    <i className="fas fa-credit-card mr-2 text-indigo-500"></i>
                     Suscripción a ChatGPT
                 </h3>
                 <p className="text-gray-700 mb-6">
-                    Para aprovechar el taller, es <span className="font-semibold">REQUERIDO</span> tener una suscripción activa a ChatGPT Plus (contratada por separado con OpenAI).
+                    Para el taller es <span className="font-bold underline">REQUERIDO</span> tener una suscripción activa a ChatGPT Plus (20 USD/mes, pago directo a OpenAI).
                 </p>
                 
                 <h3 className="text-lg font-bold mb-3 flex items-center">
-                    <i className="fas fa-bullseye mr-2 text-indigo-500"></i>
-                    Qué incluye
+                    <i className="fas fa-box-open mr-2 text-indigo-500"></i>
+                    Inversión Incluye
                 </h3>
                 <ul className="list-disc pl-5 text-gray-700 mb-6">
-                    <li className="mb-2">Metodologías prácticas para uso empresarial inmediato.</li>
-                    <li className="mb-2">Capacitación presencial por 3 sábados.</li>
-                    <li className="mb-2">Acceso a materiales y prompts exclusivos.</li>
+                    <li className="mb-2">Entrenamiento presencial intensivo por 3 sábados.</li>
+                    <li className="mb-2">Material didáctico y guía de prompts para CEOs.</li>
+                    <li className="mb-2">Acceso a red de contactos del taller.</li>
                 </ul>
                 
                 <h3 className="text-lg font-bold mb-3 flex items-center">
-                    <i className="fas fa-check-circle mr-2 text-indigo-500"></i>
-                    Asistencia
+                    <i className="fas fa-info-circle mr-2 text-indigo-500"></i>
+                    Políticas
                 </h3>
                 <p className="text-gray-700">
-                    Al confirmar tu pago, aseguras tu lugar para las 3 fechas de enero. No hay reembolsos por inasistencia.
+                    Tu pago reserva tu lugar exclusivo. No existen reembolsos por inasistencia parcial o total a las fechas programadas de mayo.
                 </p>
             </div>
         </div>
@@ -644,16 +630,16 @@ const Pricing: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> 
         <section className="py-16 gradient-bg text-white">
             <div className="container mx-auto px-4 max-w-4xl">
                 <div className="text-center mb-12">
-                    <span className="urgency-badge px-4 py-2 font-bold inline-block mb-4">
+                    <span className="urgency-badge px-6 py-2 font-bold inline-block mb-4 shadow-lg">
                         <i className="fas fa-fire-alt mr-2"></i>¡SÓLO 5 LUGARES DISPONIBLES!
                     </span>
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4">Reserva Tu Lugar Ahora</h2>
-                    <p className="text-xl">Selecciona tu método de pago preferido</p>
+                    <h2 className="text-3xl md:text-4xl font-bold mb-4">Inversión para tu Futuro</h2>
+                    <p className="text-xl opacity-90">Elige la modalidad que mejor se adapte a ti</p>
                 </div>
                 
-                <div className="bg-white rounded-xl shadow-2xl overflow-hidden">
-                    <div className="bg-indigo-900 text-center py-4">
-                        <h3 className="text-xl font-bold">Taller Práctico Presencial (Enero 2026)</h3>
+                <div className="bg-white rounded-xl shadow-2xl overflow-hidden transform transition hover:scale-[1.01]">
+                    <div className="bg-indigo-900 text-center py-5">
+                        <h3 className="text-xl font-bold">Taller Práctico Presencial (Mayo 2026)</h3>
                     </div>
                     
                     <div className="p-8">
@@ -663,7 +649,7 @@ const Pricing: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> 
                                 className={paymentMode === 'one-time' ? 'active' : ''} 
                                 onClick={() => setPaymentMode('one-time')}
                             >
-                                Contado ($5,000)
+                                Contado ($5,500)
                             </button>
                             <button 
                                 className={paymentMode === 'weekly' ? 'active' : ''} 
@@ -676,36 +662,22 @@ const Pricing: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> 
                         <div className="flex justify-center items-baseline mb-8">
                            {paymentMode === 'weekly' ? (
                                 <div className="text-center">
-                                    <span className="text-2xl font-bold text-gray-400 strikethrough">$5,000 MXN</span>
+                                    <span className="text-2xl font-bold text-gray-400 strikethrough">$5,500 MXN</span>
                                     <div className="flex items-baseline justify-center mt-1">
                                         <span className="text-4xl font-bold text-gray-800">3 pagos de $2,000</span>
                                         <span className="text-gray-500 ml-2">MXN semanales</span>
                                     </div>
                                 </div>
-                            ) : appliedCoupon === 'soloporhoy' ? (
+                            ) : appliedCoupon === 'asoc' ? (
                                 <>
-                                    <span className="text-2xl font-bold text-gray-400 strikethrough mr-3">$5,000</span>
-                                    <span className="text-4xl font-bold text-gray-800">$4,444</span>
-                                    <span className="text-gray-500 ml-1">MXN</span>
-                                    <span className="discount-tag ml-3">OFERTA</span>
-                                </>
-                           ) : appliedCoupon === 'camac' ? (
-                                <>
-                                    <span className="text-2xl font-bold text-gray-400 strikethrough mr-3">$5,000</span>
-                                    <span className="text-4xl font-bold text-gray-800">$2,500</span>
-                                    <span className="text-gray-500 ml-1">MXN</span>
-                                    <span className="discount-tag ml-3">50% OFF</span>
-                                </>
-                           ) : appliedCoupon === 'asoc' ? (
-                                <>
-                                    <span className="text-2xl font-bold text-gray-400 strikethrough mr-3">$5,000</span>
-                                    <span className="text-4xl font-bold text-gray-800">$4,500</span>
+                                    <span className="text-2xl font-bold text-gray-400 strikethrough mr-3">$5,500</span>
+                                    <span className="text-4xl font-bold text-gray-800">$4,950</span>
                                     <span className="text-gray-500 ml-1">MXN</span>
                                     <span className="discount-tag ml-3">10% OFF</span>
                                 </>
                             ) : (
                                 <>
-                                    <span className="text-4xl font-bold text-gray-800">$5,000</span>
+                                    <span className="text-4xl font-bold text-gray-800">$5,500</span>
                                     <span className="text-gray-500 ml-1">MXN</span>
                                 </>
                             )}
@@ -741,14 +713,14 @@ const Pricing: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> 
                           </div>
                         )}
                         
-                        <ul className="mb-8 text-left">
-                            <li className="flex items-center mb-3"><i className="fas fa-check-circle text-green-500 mr-3"></i><span className="text-gray-700">3 sesiones presenciales (Sábados 10, 17, 24)</span></li>
-                            <li className="flex items-center mb-3"><i className="fas fa-check-circle text-green-500 mr-3"></i><span className="text-gray-700">Taller 100% práctico y dinámico</span></li>
-                            <li className="flex items-center mb-3"><i className="fas fa-check-circle text-green-500 mr-3"></i><span className="text-gray-700">Metodologías empresariales de IA</span></li>
-                            <li className="flex items-center"><i className="fas fa-check-circle text-green-500 mr-3"></i><span className="text-gray-700">Soporte directo durante el taller</span></li>
+                        <ul className="mb-8 text-left space-y-4">
+                            <li className="flex items-center"><i className="fas fa-check-circle text-green-500 mr-3"></i><span className="text-gray-700">3 Sábados de Inmersión (9, 16, 23 de mayo)</span></li>
+                            <li className="flex items-center"><i className="fas fa-check-circle text-green-500 mr-3"></i><span className="text-gray-700">Taller 100% Práctico en Smart Spaces Mx</span></li>
+                            <li className="flex items-center"><i className="fas fa-check-circle text-green-500 mr-3"></i><span className="text-gray-700">Metodologías de IA aplicadas a tu Negocio</span></li>
+                            <li className="flex items-center"><i className="fas fa-check-circle text-green-500 mr-3"></i><span className="text-gray-700">Soporte y retroalimentación personalizada</span></li>
                         </ul>
                         
-                        <button className="w-full btn-secondary px-6 py-4 rounded-lg font-bold text-lg" onClick={handleCheckoutRedirect}>
+                        <button className="w-full btn-secondary px-6 py-4 rounded-lg font-bold text-lg shadow-xl" onClick={handleCheckoutRedirect}>
                             <i className="fas fa-shopping-cart mr-2"></i>¡Reservar Mi Lugar Ahora!
                         </button>
                     </div>
@@ -759,18 +731,18 @@ const Pricing: React.FC<CouponProps & CheckoutRedirectProps & PaymentModeProps> 
 };
 
 const Footer: React.FC = () => (
-    <footer className="bg-indigo-900 text-white py-8">
+    <footer className="bg-indigo-900 text-white py-12">
         <div className="container mx-auto px-4 text-center">
             <h2 className="text-2xl font-bold mb-4">El IAsistente del CEO</h2>
-            <p className="mb-6">Taller Práctico Enero 2026</p>
+            <p className="mb-6 opacity-80">Taller Práctico Presencial - Mayo 2026</p>
             
-            <div className="flex justify-center space-x-6 mb-6">
-                <a href="#" className="hover:text-indigo-300 transition"><i className="fab fa-facebook-f text-xl"></i></a>
-                <a href="#" className="hover:text-indigo-300 transition"><i className="fab fa-instagram text-xl"></i></a>
-                <a href="#" className="hover:text-indigo-300 transition"><i className="fab fa-linkedin-in text-xl"></i></a>
+            <div className="flex justify-center space-x-6 mb-8">
+                <a href="#" className="hover:text-indigo-300 transition text-2xl"><i className="fab fa-facebook-f"></i></a>
+                <a href="#" className="hover:text-indigo-300 transition text-2xl"><i className="fab fa-instagram"></i></a>
+                <a href="#" className="hover:text-indigo-300 transition text-2xl"><i className="fab fa-linkedin-in"></i></a>
             </div>
             
-            <p className="text-indigo-200 text-sm">© 2026 El IAsistente del CEO. Todos los derechos reservados.</p>
+            <p className="text-indigo-200 text-sm">© 2026 El IAsistente del CEO. Diseñado para transformar negocios.</p>
         </div>
     </footer>
 );
@@ -781,7 +753,7 @@ const Footer: React.FC = () => (
 const App: React.FC = () => {
   const [couponCode, setCouponCode] = useState('');
   const [paymentMode, setPaymentMode] = useState<'one-time' | 'weekly'>('one-time');
-  const [appliedCoupon, setAppliedCoupon] = useState<'asoc' | 'camac' | 'soloporhoy' | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<'asoc' | null>(null);
   const [couponMessage, setCouponMessage] = useState<{ text: string; type: 'success' | 'error' | '' }>({ text: '', type: '' });
 
   // Reset coupon when switching to weekly mode
@@ -797,37 +769,26 @@ const App: React.FC = () => {
       if (paymentMode === 'weekly') return;
 
       const code = couponCode.trim().toLowerCase();
-      // Logic for "soloporhoy" could be changed to a date in Jan if needed, keeping it as is for now
-      const today = new Date();
       
-      if (code === 'soloporhoy') {
-          setAppliedCoupon('soloporhoy');
-          setCouponMessage({ text: '¡Oferta especial aplicada! Precio final: $4,444.', type: 'success' });
-      } else if (code === 'asoc') {
+      if (code === 'asoc') {
           setAppliedCoupon('asoc');
-          setCouponMessage({ text: '¡Cupón ASOC (10%) aplicado!', type: 'success' });
-      } else if (code === 'camac') {
-          setAppliedCoupon('camac');
-          setCouponMessage({ text: '¡Cupón CAMAC (50%) aplicado!', type: 'success' });
+          setCouponMessage({ text: '¡Cupón ASOC (10%) aplicado! Inversión final: $4,950 MXN.', type: 'success' });
       } else {
-          setCouponMessage({ text: 'Código de cupón inválido o no aplicable', type: 'error' });
+          setCouponMessage({ text: 'Código de cupón inválido o expirado.', type: 'error' });
       }
   };
 
   const handleCheckoutRedirect = () => {
     if (paymentMode === 'weekly') {
-        // Link to the weekly payment subscription (2000 x 3)
-        window.location.href = 'https://www.mercadopago.com.mx/subscriptions/checkout?preapproval_plan_id=615f7a7ea45543e4a27eb8763d028b54';
+        // Link to the weekly payment subscription ($2,000 x 3)
+        window.location.href = 'https://www.mercadopago.com.mx/subscriptions/checkout?preapproval_plan_id=bfe4285c38fc4a029dd7a8f394d5731b';
     } else {
-        // Handle one-time payment redirects with coupons
-        if (appliedCoupon === 'soloporhoy') {
-            window.location.href = 'https://mpago.la/2LHVdwA';
-        } else if (appliedCoupon === 'camac') {
-            window.location.href = 'https://mpago.la/2WBbwv9';
-        } else if (appliedCoupon === 'asoc') {
+        // Handle one-time payment redirects
+        if (appliedCoupon === 'asoc') {
+            // $4,950 One-time Link
             window.location.href = 'https://mpago.la/2U6Xha3';
         } else {
-            // Default $5,000 one-time
+            // Default $5,500 One-time Link
             window.location.href = 'https://mpago.la/2nPNCPr';
         }
     }

@@ -1,5 +1,6 @@
 {
   "name": "El IAsistente del CEO Landing Page",
-  "description": "A landing page for a 3-week practical workshop called 'El IAsistente del CEO', designed to teach how to use ChatGPT for business leadership in January 2026.",
-  "requestFramePermissions": []
+  "description": "A landing page for a 3-week practical workshop called 'El IAsistente del CEO', designed to teach how to use ChatGPT for business leadership in May 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
 }
